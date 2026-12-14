@@ -1,5 +1,6 @@
 import torch
 
+from tqdm import tqdm
 from transformers import AutoTokenizer, AutoModel, logging
 from huggingface_hub import hf_hub_download
 
@@ -77,7 +78,6 @@ class XTRCheckpoint:
     def docFromText(self, docs, bsize=None, keep_dims=True, to_cpu=False, showprogress=False, return_tokens=False):
         assert not to_cpu
         assert keep_dims == "flatten"
-        assert not showprogress
         assert not return_tokens
         assert self.config.doc_maxlen == DOC_MAXLEN
         assert bsize is not None
@@ -89,7 +89,7 @@ class XTRCheckpoint:
 
         batch_lengths = [torch.sum(attention_mask, dim=1) for _, attention_mask in text_batches]
         batches = [self.xtr(input_ids.to(DEVICE), attention_mask.to(DEVICE))
-                   for input_ids, attention_mask in text_batches]
+                   for input_ids, attention_mask in tqdm(text_batches, disable=not showprogress)]
     
         flatten_embeddings = torch.zeros((total_length, TOKEN_EMBED_DIM), dtype=torch.float32)
 
