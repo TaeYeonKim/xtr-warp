@@ -1,0 +1,28 @@
+{
+    "name": "warp_fused_ext_ablation",
+    "type": "latency",
+    "configurations": {
+        "datasets": [
+            "beir.nfcorpus",
+            "lotte.technology",
+            "lotte.pooled"
+        ],
+        "nbits": 4,
+        "nprobe": [
+            16, 32
+        ],
+        "num_threads": [
+            2, 4, 8, 16
+        ],
+        "fused_ext": [
+            true, false
+        ],
+        "runtime": "ONNX.PREPROCESS",
+        "datasplit": "dev",
+        "document_top_k": 100,
+        "bound": 196
+    },
+    "parameters": {
+        "num_runs": 3
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "name": "warp_dryrun_stub",
+    "type": "latency",
+    "configurations": {
+        "datasets": [
+            "beir.nfcorpus"
+        ],
+        "nbits": 4,
+        "nprobe": 16,
+        "datasplit": "test",
+        "document_top_k": 100,
+        "num_threads": [
+            1, 2
+        ]
+    },
+    "parameters": {
+        "num_runs": 3
+    }
+}

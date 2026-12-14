@@ -22,3 +22,5 @@ __pycache__/
 .vscode
 *.tsv
 .env
+# WARP experiment dry-run artifacts (scripts/dryrun_e2e_stub.py)
+/experiments/dryrun/
