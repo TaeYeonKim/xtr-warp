@@ -10,7 +10,10 @@ Usage: python scripts/build_index_cpu.py -c beir -d nfcorpus -s test -n 4 [--thr
 """
 
 import os
+import sys
 import argparse
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 os.environ["CUDA_VISIBLE_DEVICES"] = ""  # before importing torch
 
