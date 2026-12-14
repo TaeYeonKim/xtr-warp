@@ -118,7 +118,7 @@ class IndexScorerWARP(IndexLoaderWARP):
         if hasattr(cls, "loaded_extensions") or use_gpu:
             return
         cflags = [
-            "-O3", "-mavx2", "-mfma", "-march=native", "-ffast-math", "-fno-math-errno", "-m64", "-fopenmp", "-std=c++17",
+            "-O3", "-mavx2", "-mfma", "-march=native", "-ffast-math", "-fno-math-errno", "-m64", "-fopenmp", "-std=c++20",
             "-funroll-loops", "-msse", "-msse2", "-msse3", "-msse4.1", "-mbmi2", "-mmmx", "-mavx", "-fomit-frame-pointer",
             "-fno-strict-aliasing"
         ]
