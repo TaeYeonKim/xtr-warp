@@ -83,24 +83,32 @@ class XTRCheckpoint:
         assert bsize is not None
 
         input_ids, attention_mask = self.xtr.tokenizer(docs, self.config.doc_maxlen)
-        
-        text_batches = self._split_into_batches(input_ids, attention_mask, bsize)
-        total_length = sum([torch.sum(attention_mask) for _, attention_mask in text_batches])
 
-        batch_lengths = [torch.sum(attention_mask, dim=1) for _, attention_mask in text_batches]
-        batches = [self.xtr(input_ids.to(DEVICE), attention_mask.to(DEVICE))
-                   for input_ids, attention_mask in tqdm(text_batches, disable=not showprogress)]
-    
-        flatten_embeddings = torch.zeros((total_length, TOKEN_EMBED_DIM), dtype=torch.float32)
+        doc_lengths = attention_mask.sum(dim=1)
+        total_length = int(doc_lengths.sum())
 
-        num_tokens = 0
-        for batch_embeds, batch_length in zip(batches, batch_lengths):
-            for _, (embeddings, length) in enumerate(zip(batch_embeds, batch_length)):
-                flatten_embeddings[num_tokens:num_tokens+length] = embeddings[:int(length)].detach()
-                num_tokens += int(length)
+        # Sort documents by length so each batch is only padded to its own
+        # maximum instead of doc_maxlen. Padding tokens get exactly zero
+        # attention weight, so per-token outputs are unchanged; the original
+        # document order is restored below.
+        order = torch.argsort(doc_lengths, descending=True)
 
-        assert num_tokens == flatten_embeddings.shape[0]
-        return flatten_embeddings, [x.item() for y in batch_lengths for x in y]
+        per_doc = [None] * input_ids.size(0)
+        offsets = range(0, order.size(0), bsize)
+        for offset in tqdm(offsets, disable=not showprogress):
+            idx = order[offset:offset + bsize]
+            max_len = max(int(doc_lengths[idx].max()), 1)
+            batch_ids = input_ids[idx][:, :max_len].to(DEVICE)
+            batch_mask = attention_mask[idx][:, :max_len].to(DEVICE)
+            embeddings = self.xtr(batch_ids, batch_mask)
+            for row, doc_idx in enumerate(idx.tolist()):
+                length = int(doc_lengths[doc_idx])
+                per_doc[doc_idx] = embeddings[row, :length].detach()
+
+        flatten_embeddings = torch.cat(per_doc)
+        assert flatten_embeddings.shape == (total_length, TOKEN_EMBED_DIM)
+        assert flatten_embeddings.dtype == torch.float32
+        return flatten_embeddings, [int(x) for x in doc_lengths]
 
     def _split_into_batches(self, ids, mask, bsize):
         batches = []
