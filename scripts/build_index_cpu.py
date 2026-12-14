@@ -32,6 +32,8 @@ def main():
     parser.add_argument("-s", "--split", required=True, choices=["train", "test", "dev"])
     parser.add_argument("-n", "--nbits", type=int, required=True, choices=[2, 4])
     parser.add_argument("--threads", type=int, default=os.cpu_count())
+    parser.add_argument("--resume", action="store_true",
+                        help="reuse existing plan/codec/chunks of an interrupted build")
     args = parser.parse_args()
 
     torch.set_num_threads(args.threads)
@@ -50,7 +52,7 @@ def main():
         k=100,
     )
 
-    index(config)
+    index(config, overwrite="resume" if args.resume else False)
 
     index_path = os.path.join(config.index_root, config.index_name)
     convert_index(index_path)
