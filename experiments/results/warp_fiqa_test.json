@@ -1,0 +1,551 @@
+[
+   {
+      "metrics": {
+         "ndcg_cut@5": 0.31454,
+         "ndcg_cut@10": 0.33392,
+         "ndcg_cut@50": 0.38211,
+         "ndcg_cut@100": 0.3956,
+         "map_cut@5": 0.2533,
+         "map_cut@10": 0.26653,
+         "map_cut@50": 0.2808,
+         "map_cut@100": 0.2825,
+         "recall@5": 0.32967,
+         "recall@10": 0.39208,
+         "recall@50": 0.56007,
+         "recall@100": 0.62358
+      },
+      "tracker": [
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 67.60801982879639,
+               "Candidate Generation": 3.0131659507751465,
+               "top-k Precompute": 1.2398500442504883,
+               "Decompression": 1.2097842693328857,
+               "Build Matrix": 0.5882189273834229
+            },
+            "num_iterations": 648,
+            "iteration_time": 73.7514181137085
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 64.82841444015503,
+               "Candidate Generation": 2.8584063053131104,
+               "top-k Precompute": 1.2395703792572021,
+               "Decompression": 1.1650261878967285,
+               "Build Matrix": 0.5770285129547119
+            },
+            "num_iterations": 648,
+            "iteration_time": 70.75311923027039
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 69.79019856452942,
+               "Candidate Generation": 3.0024213790893555,
+               "top-k Precompute": 1.3298583030700684,
+               "Decompression": 1.1885485649108887,
+               "Build Matrix": 0.5875248908996582
+            },
+            "num_iterations": 648,
+            "iteration_time": 75.9875419139862
+         }
+      ],
+      "provenance": {
+         "collection": "beir",
+         "dataset": "fiqa",
+         "nbits": 4,
+         "nprobe": 8,
+         "t_prime": 9000,
+         "document_top_k": 100,
+         "runtime": null,
+         "split": "test",
+         "bound": 128,
+         "num_threads": 1,
+         "type": "latency",
+         "parameters": {
+            "num_runs": 3
+         }
+      }
+   },
+   {
+      "metrics": {
+         "ndcg_cut@5": 0.31454,
+         "ndcg_cut@10": 0.33392,
+         "ndcg_cut@50": 0.38211,
+         "ndcg_cut@100": 0.3956,
+         "map_cut@5": 0.2533,
+         "map_cut@10": 0.26653,
+         "map_cut@50": 0.2808,
+         "map_cut@100": 0.2825,
+         "recall@5": 0.32967,
+         "recall@10": 0.39208,
+         "recall@50": 0.56007,
+         "recall@100": 0.62358
+      },
+      "tracker": [
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 42.370251178741455,
+               "Candidate Generation": 1.1237354278564453,
+               "top-k Precompute": 0.5933127403259277,
+               "Decompression": 0.000202178955078125,
+               "Build Matrix": 1.08492112159729
+            },
+            "num_iterations": 648,
+            "iteration_time": 45.26394987106323
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 38.919928312301636,
+               "Candidate Generation": 0.9932374954223633,
+               "top-k Precompute": 0.562798261642456,
+               "Decompression": 0.00018310546875,
+               "Build Matrix": 1.0263535976409912
+            },
+            "num_iterations": 648,
+            "iteration_time": 41.58522963523865
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 37.42070746421814,
+               "Candidate Generation": 0.9429171085357666,
+               "top-k Precompute": 0.5103278160095215,
+               "Decompression": 0.00019288063049316406,
+               "Build Matrix": 1.0001835823059082
+            },
+            "num_iterations": 648,
+            "iteration_time": 39.95175504684448
+         }
+      ],
+      "provenance": {
+         "collection": "beir",
+         "dataset": "fiqa",
+         "nbits": 4,
+         "nprobe": 8,
+         "t_prime": 9000,
+         "document_top_k": 100,
+         "runtime": null,
+         "split": "test",
+         "bound": 128,
+         "num_threads": 4,
+         "fused_ext": true,
+         "type": "latency",
+         "parameters": {
+            "num_runs": 3
+         }
+      }
+   },
+   {
+      "metrics": {
+         "ndcg_cut@5": 0.31564,
+         "ndcg_cut@10": 0.33586,
+         "ndcg_cut@50": 0.38466,
+         "ndcg_cut@100": 0.39724,
+         "map_cut@5": 0.25416,
+         "map_cut@10": 0.26784,
+         "map_cut@50": 0.28184,
+         "map_cut@100": 0.2835,
+         "recall@5": 0.32898,
+         "recall@10": 0.39342,
+         "recall@50": 0.56415,
+         "recall@100": 0.62299
+      },
+      "tracker": [
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 59.4160270690918,
+               "Candidate Generation": 2.607417583465576,
+               "top-k Precompute": 1.2553668022155762,
+               "Decompression": 2.0358781814575195,
+               "Build Matrix": 1.174741268157959
+            },
+            "num_iterations": 648,
+            "iteration_time": 66.5604920387268
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 62.18749499320984,
+               "Candidate Generation": 2.682054042816162,
+               "top-k Precompute": 1.2927238941192627,
+               "Decompression": 2.109318494796753,
+               "Build Matrix": 1.1961963176727295
+            },
+            "num_iterations": 648,
+            "iteration_time": 69.54078507423401
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 63.80659604072571,
+               "Candidate Generation": 2.729496717453003,
+               "top-k Precompute": 1.3044719696044922,
+               "Decompression": 2.117302894592285,
+               "Build Matrix": 1.212108850479126
+            },
+            "num_iterations": 648,
+            "iteration_time": 71.2488272190094
+         }
+      ],
+      "provenance": {
+         "collection": "beir",
+         "dataset": "fiqa",
+         "nbits": 4,
+         "nprobe": 16,
+         "t_prime": 9000,
+         "document_top_k": 100,
+         "runtime": null,
+         "split": "test",
+         "bound": 128,
+         "num_threads": 1,
+         "type": "latency",
+         "parameters": {
+            "num_runs": 3
+         }
+      }
+   },
+   {
+      "metrics": {
+         "ndcg_cut@5": 0.31564,
+         "ndcg_cut@10": 0.33586,
+         "ndcg_cut@50": 0.38466,
+         "ndcg_cut@100": 0.39724,
+         "map_cut@5": 0.25416,
+         "map_cut@10": 0.26784,
+         "map_cut@50": 0.28184,
+         "map_cut@100": 0.2835,
+         "recall@5": 0.32898,
+         "recall@10": 0.39342,
+         "recall@50": 0.56415,
+         "recall@100": 0.62299
+      },
+      "tracker": [
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 40.46689748764038,
+               "Candidate Generation": 1.021350383758545,
+               "top-k Precompute": 0.6086299419403076,
+               "Decompression": 0.0001819133758544922,
+               "Build Matrix": 1.6473619937896729
+            },
+            "num_iterations": 648,
+            "iteration_time": 43.830838680267334
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 39.42013430595398,
+               "Candidate Generation": 1.0120849609375,
+               "top-k Precompute": 0.5316426753997803,
+               "Decompression": 0.00020623207092285156,
+               "Build Matrix": 1.5924499034881592
+            },
+            "num_iterations": 648,
+            "iteration_time": 42.64248752593994
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 38.73427891731262,
+               "Candidate Generation": 0.9937698841094971,
+               "top-k Precompute": 0.5718152523040771,
+               "Decompression": 0.0004904270172119141,
+               "Build Matrix": 1.5995359420776367
+            },
+            "num_iterations": 648,
+            "iteration_time": 41.97872710227966
+         }
+      ],
+      "provenance": {
+         "collection": "beir",
+         "dataset": "fiqa",
+         "nbits": 4,
+         "nprobe": 16,
+         "t_prime": 9000,
+         "document_top_k": 100,
+         "runtime": null,
+         "split": "test",
+         "bound": 128,
+         "num_threads": 4,
+         "fused_ext": true,
+         "type": "latency",
+         "parameters": {
+            "num_runs": 3
+         }
+      }
+   },
+   {
+      "metrics": {
+         "ndcg_cut@5": 0.31333,
+         "ndcg_cut@10": 0.33581,
+         "ndcg_cut@50": 0.38331,
+         "ndcg_cut@100": 0.39577,
+         "map_cut@5": 0.25144,
+         "map_cut@10": 0.26612,
+         "map_cut@50": 0.28018,
+         "map_cut@100": 0.28182,
+         "recall@5": 0.32728,
+         "recall@10": 0.39796,
+         "recall@50": 0.56326,
+         "recall@100": 0.62096
+      },
+      "tracker": [
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 62.0738480091095,
+               "Candidate Generation": 2.6873040199279785,
+               "top-k Precompute": 1.241945743560791,
+               "Decompression": 4.045608282089233,
+               "Build Matrix": 2.4590771198272705
+            },
+            "num_iterations": 648,
+            "iteration_time": 72.58558297157288
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 63.21900224685669,
+               "Candidate Generation": 2.7134358882904053,
+               "top-k Precompute": 1.2583694458007812,
+               "Decompression": 4.040070295333862,
+               "Build Matrix": 2.4720492362976074
+            },
+            "num_iterations": 648,
+            "iteration_time": 73.78501605987549
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 64.01107120513916,
+               "Candidate Generation": 2.7492854595184326,
+               "top-k Precompute": 1.2443726062774658,
+               "Decompression": 4.062269449234009,
+               "Build Matrix": 2.467696189880371
+            },
+            "num_iterations": 648,
+            "iteration_time": 74.62014365196228
+         }
+      ],
+      "provenance": {
+         "collection": "beir",
+         "dataset": "fiqa",
+         "nbits": 4,
+         "nprobe": 32,
+         "t_prime": 9000,
+         "document_top_k": 100,
+         "runtime": null,
+         "split": "test",
+         "bound": 128,
+         "num_threads": 1,
+         "type": "latency",
+         "parameters": {
+            "num_runs": 3
+         }
+      }
+   },
+   {
+      "metrics": {
+         "ndcg_cut@5": 0.31333,
+         "ndcg_cut@10": 0.33581,
+         "ndcg_cut@50": 0.38331,
+         "ndcg_cut@100": 0.39577,
+         "map_cut@5": 0.25144,
+         "map_cut@10": 0.26612,
+         "map_cut@50": 0.28018,
+         "map_cut@100": 0.28182,
+         "recall@5": 0.32728,
+         "recall@10": 0.39796,
+         "recall@50": 0.56326,
+         "recall@100": 0.62096
+      },
+      "tracker": [
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 41.48468637466431,
+               "Candidate Generation": 1.0510141849517822,
+               "top-k Precompute": 0.5697932243347168,
+               "Decompression": 0.0001952648162841797,
+               "Build Matrix": 2.717811346054077
+            },
+            "num_iterations": 648,
+            "iteration_time": 45.90919232368469
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 39.75864028930664,
+               "Candidate Generation": 1.012737512588501,
+               "top-k Precompute": 0.5400471687316895,
+               "Decompression": 0.0001933574676513672,
+               "Build Matrix": 2.6319172382354736
+            },
+            "num_iterations": 648,
+            "iteration_time": 44.02346968650818
+         },
+         {
+            "name": "XTR/WARP",
+            "steps": [
+               "Query Encoding",
+               "Candidate Generation",
+               "top-k Precompute",
+               "Decompression",
+               "Build Matrix"
+            ],
+            "time_per_step": {
+               "Query Encoding": 41.16407322883606,
+               "Candidate Generation": 1.0412609577178955,
+               "top-k Precompute": 0.5653150081634521,
+               "Decompression": 0.00025010108947753906,
+               "Build Matrix": 2.725769281387329
+            },
+            "num_iterations": 648,
+            "iteration_time": 45.57888388633728
+         }
+      ],
+      "provenance": {
+         "collection": "beir",
+         "dataset": "fiqa",
+         "nbits": 4,
+         "nprobe": 32,
+         "t_prime": 9000,
+         "document_top_k": 100,
+         "runtime": null,
+         "split": "test",
+         "bound": 128,
+         "num_threads": 4,
+         "fused_ext": true,
+         "type": "latency",
+         "parameters": {
+            "num_runs": 3
+         }
+      }
+   }
+]
