@@ -1,0 +1,21 @@
+{
+    "name": "warp_fiqa_test",
+    "type": "latency",
+    "configurations": {
+        "datasets": [
+            "beir.fiqa"
+        ],
+        "nbits": 4,
+        "nprobe": [
+            8, 16, 32
+        ],
+        "datasplit": "test",
+        "document_top_k": 100,
+        "num_threads": [
+            1, 4
+        ]
+    },
+    "parameters": {
+        "num_runs": 3
+    }
+}
