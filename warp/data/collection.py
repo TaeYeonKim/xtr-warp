@@ -81,7 +81,10 @@ class Collection:
                 return
     
     def get_chunksize(self):
-        return min(25_000, 1 + len(self) // Run().nranks)  # 25k is great, 10k allows things to reside on GPU??
+        # WARP_INDEX_CHUNKSIZE caps the chunk size; smaller chunks make an
+        # interrupted CPU build cheaper to resume (chunks are the resume unit).
+        chunk_cap = int(os.environ.get("WARP_INDEX_CHUNKSIZE", 25_000))
+        return min(chunk_cap, 1 + len(self) // Run().nranks)  # 25k is great, 10k allows things to reside on GPU??
 
     @classmethod
     def cast(cls, obj):

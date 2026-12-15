@@ -4,6 +4,7 @@ import time
 import ujson
 import torch
 import random
+import shutil
 try:
     import faiss
 except ImportError as e:
@@ -134,7 +135,7 @@ class CollectionIndexer():
         local_pids = self.collection.enumerate(rank=self.rank)
         local_sample = [passage for pid, passage in local_pids if pid in sampled_pids]
 
-        local_sample_embs, doclens = self.encoder.encode_passages(local_sample)
+        local_sample_embs, doclens = self._encode_sample_with_checkpoints(local_sample)
 
         if torch.cuda.is_available():
             if torch.distributed.is_available() and torch.distributed.is_initialized():
@@ -179,8 +180,44 @@ class CollectionIndexer():
         Run().print(f'avg_doclen_est = {avg_doclen_est} \t len(local_sample) = {len(local_sample):,}')
 
         torch.save(local_sample_embs, os.path.join(self.config.index_path_, f'sample.{self.rank}.pt'))
+        shutil.rmtree(self._sample_slice_dir(), ignore_errors=True)
 
         return avg_doclen_est
+
+    def _sample_slice_dir(self):
+        return os.path.join(self.config.index_path_, 'sample_slices')
+
+    def _encode_sample_with_checkpoints(self, local_sample, slice_size=3200):
+        '''
+        Encode the training sample in slices, persisting each slice so an
+        interrupted build resumes from the last finished slice instead of
+        re-encoding everything. _sample_pids is seeded (launcher.set_seed),
+        so the sample - and therefore the slices - are stable across runs.
+        '''
+        if len(local_sample) == 0:
+            return self.encoder.encode_passages(local_sample)
+
+        slice_dir = self._sample_slice_dir()
+        os.makedirs(slice_dir, exist_ok=True)
+
+        emb_slices, doclens = [], []
+        for slice_idx, offset in enumerate(range(0, len(local_sample), slice_size)):
+            slice_path = os.path.join(slice_dir, f'{self.rank}.{slice_idx}.pt')
+            embs_ = None
+            if os.path.exists(slice_path):
+                try:
+                    embs_, doclens_ = torch.load(slice_path)
+                except Exception:
+                    embs_ = None
+            if embs_ is None:
+                embs_, doclens_ = self.encoder.encode_passages(local_sample[offset:offset + slice_size])
+                tmp_path = slice_path + '.tmp'
+                torch.save((embs_, doclens_), tmp_path)
+                os.replace(tmp_path, slice_path)
+            emb_slices.append(embs_)
+            doclens.extend(doclens_)
+
+        return torch.cat(emb_slices), doclens
 
     def _try_load_plan(self):
         config = self.config
@@ -244,23 +281,25 @@ class CollectionIndexer():
                               bucket_cutoffs=bucket_cutoffs, bucket_weights=bucket_weights)
         self.saver.save_codec(codec)
 
+        # The codec is durable now; the raw sample is no longer needed.
+        for r in range(self.nranks):
+            sample_path = os.path.join(self.config.index_path_, f'sample.{r}.pt')
+            if os.path.exists(sample_path):
+                os.remove(sample_path)
+
     def _concatenate_and_split_sample(self):
         print_memory_stats(f'***1*** \t RANK:{self.rank}')
 
-        # TODO: Allocate a float16 array. Load the samples from disk, copy to array.
-        sample = torch.empty(self.num_sample_embs, self.config.dim, dtype=torch.float32)
-
-        offset = 0
+        # Keep sample.{r}.pt on disk until the codec is saved (end of train),
+        # so a crash during k-means can resume without re-encoding the sample.
+        # Sizing from the loaded tensors also keeps resume-with-plan working,
+        # where _sample_embeddings never ran and num_sample_embs is unset.
+        sub_samples = []
         for r in range(self.nranks):
             sub_sample_path = os.path.join(self.config.index_path_, f'sample.{r}.pt')
-            sub_sample = torch.load(sub_sample_path)
-            os.remove(sub_sample_path)
-
-            endpos = offset + sub_sample.size(0)
-            sample[offset:endpos] = sub_sample
-            offset = endpos
-
-        assert endpos == sample.size(0), (endpos, sample.size())
+            sub_samples.append(torch.load(sub_sample_path))
+        sample = torch.cat(sub_samples)
+        del sub_samples
 
         print_memory_stats(f'***2*** \t RANK:{self.rank}')
 
